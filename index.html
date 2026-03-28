@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle, #000, #1a0026);
+    font-family: sans-serif;
+    touch-action: none;
+}
+
+/* TEXT */
+.text {
+    position: absolute;
+    color: #ff99cc;
+    font-size: 16px;
+     text-align: center;
+    line-height: 1.4;
+    text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff1a75;
+    animation: floatText linear infinite;
+}
+
+/* IMAGE */
+.img {
+    position: absolute;
+    width: 90px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff4da6, 0 0 40px #ff1a75;
+    animation: floatImg linear infinite;
+    transition: transform 0.2s;
+}
+
+/* HEART */
+.heart {
+    position: absolute;
+    color: #ff3366;
+    font-size: 20px;
+    text-shadow: 0 0 10px #ff3366, 0 0 20px #ff1a75;
+    animation: floatHeart linear infinite;
+}
+
+/* SPARK */
+.spark {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #ff99cc, #ff1a75);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkAnim 0.8s linear forwards;
+}
+
+/* ANIMATIONS */
+@keyframes floatText {
+    0% { transform: translateY(100vh); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes floatImg {
+    0% {
+        transform: translateY(100vh) translateX(0) scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(40vh) translateX(20px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(-20px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes floatHeart {
+    0% { transform: translateY(100vh); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes sparkAnim {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ===== SETTINGS =====
+const TEXT_COUNT = 15;
+const HEART_COUNT = 25;
+
+// ===== FLOATING TEXT =====
+for (let i = 0; i < TEXT_COUNT; i++) {
+    let el = document.createElement("div");
+    el.className = "text";
+    el.innerHTML = "I love you 💖<br>I miss you 💖";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (6 + Math.random() * 4) + "s";
+    el.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(el);
+}
+
+// ===== FLOATING IMAGES =====
+let images = [
+    "image0.jpg",
+    "image1.jpg",
+    "image2.jpg",
+    "image3.jpg",
+    "image5.jpg"
+];
+
+let active = null;
+
+images.forEach(src => {
+    let img = document.createElement("img");
+    img.src = src;
+    img.className = "img";
+
+    img.style.left = Math.random() * 80 + "vw";
+    img.style.animationDuration = (6 + Math.random() * 5) + "s";
+    img.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(img);
+
+    // TOUCH SELECT
+    img.addEventListener("touchstart", (e) => {
+        active = img;
+        img.style.animationPlayState = "paused";
+        img.style.transform += " scale(1.3)";
+    });
+
+    img.addEventListener("touchend", () => {
+        active = null;
+        img.style.animationPlayState = "running";
+        img.style.transform = "";
+    });
+});
+
+// ===== DRAG =====
+document.addEventListener("touchmove", e => {
+    let x = e.touches[0].clientX;
+    let y = e.touches[0].clientY;
+
+    if (active) {
+        active.style.left = (x - 45) + "px";
+        active.style.top = (y - 45) + "px";
+    }
+
+    createSpark(x, y);
+});
+
+// ===== HEARTS =====
+for (let i = 0; i < HEART_COUNT; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "❤️";
+
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (5 + Math.random() * 5) + "s";
+    h.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(h);
+}
+
+// ===== SPARK EFFECT =====
+function createSpark(x, y) {
+    for (let i = 0; i < 3; i++) {
+        let s = document.createElement("div");
+        s.className = "spark";
+
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+    }
+}
+</script>
+
+</body>
+</html>
